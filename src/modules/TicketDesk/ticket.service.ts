@@ -1,5 +1,6 @@
 import { Body, Injectable } from '@nestjs/common';
 import { Status, ticketDesk } from 'src/common/interfaces/ticket-desk ';
+import { CreateTicketDTO } from './DTO/create-ticket.dto';
 
 @Injectable()
 export class TicketDeskService {
@@ -126,6 +127,8 @@ export class TicketDeskService {
     },
   ];
 
+  ticketsContainer: CreateTicketDTO[] = [];
+
   getAllTickts(): ticketDesk[] {
     return this.tickets;
   }
@@ -139,6 +142,12 @@ export class TicketDeskService {
     }
 
     return ticket;
+  }
+
+  addTicket(body: CreateTicketDTO) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+    this.ticketsContainer.push(body);
+    return 'ticket added successfully ';
   }
 
   updateTicket(Id: number, body: Partial<ticketDesk>): ticketDesk | string {
